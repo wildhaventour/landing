@@ -488,6 +488,8 @@ html,body{overflow-x:clip}
    <div class="pk-full"><label for="pksel" data-pk="c_pack">Pack</label><select id="pksel"></select></div>
    <div><label for="room" data-pk="c_room">Habitación</label><select id="room"></select></div>
    <div><label for="pax" data-pk="c_pax">Personas</label><select id="pax"></select></div>
+   <div class="pk-full" id="xrooms"></div>
+   <div class="pk-full pk-xr-actions"><button type="button" id="addpk" class="addbtn"></button><p class="pk-small" id="kidsnote"></p></div>
    <div><label for="pkarr" data-pk="c_arr">Llegada a Isabela</label><input type="date" id="pkarr"></div>
    <div><label for="xn" data-pk="c_xn">Noches extra</label><select id="xn"></select></div>
    <div class="pk-full"><label for="nm" data-pk="c_nm">Tu nombre</label><input id="nm" autocomplete="name"></div>
@@ -1070,7 +1072,19 @@ azu:'<svg viewBox="0 0 320 160" aria-hidden="true"><rect width="320" height="160
 };
 
 var L='es',$=function(i){return document.getElementById(i)};
-var S={ferry:'pm',tour1:'tin',tour:'vol',pk:'adv',room:'est',pax:2,xn:0,swap:false},SEL={};
+var S={ferry:'pm',tour1:'tin',tour:'vol',pk:'adv',room:'est',pax:2,xn:0,swap:false,xr:[]},SEL={};
+var XT={es:{add:'+ Agregar otra habitación',rm:'Habitación',rmv:'Quitar',room:'Habitación',pax:'Personas',ppl:'Personas',brk:'Desglose por habitación',each:'c/u',incl:'incluidos arriba',cap:'Superas las habitaciones o personas que tiene el hotel (9 Estándar, 3 Superior, 23 personas). Escríbenos y te cotizamos a mano.',kids:'¿Viajan niños? Sus tours se cotizan aparte:',kidsA:'escríbenos por WhatsApp',kidsM:'Hola, quiero cotizar un pack con niños.\nPack: {pk}\nNúmero de adultos:\nEdades de los niños:\nFechas aproximadas:'},
+en:{add:'+ Add another room',rm:'Room',rmv:'Remove',room:'Room',pax:'Guests',ppl:'Guests',brk:'Breakdown by room',each:'each',incl:'included above',cap:'This is more rooms or guests than the lodge has (9 Standard, 3 Superior, 23 guests). Message us and we’ll quote you by hand.',kids:'Traveling with children? Their tours are quoted separately:',kidsA:'message us on WhatsApp',kidsM:'Hi, I’d like a quote for a pack with children.\nPack: {pk}\nNumber of adults:\nChildren’s ages:\nApproximate dates:'}};
+function renderXR(){var t=T[L],X=XT[L],box=$('xrooms');if(!box)return;box.textContent='';
+ S.xr.forEach(function(q,i){var d=document.createElement('div');d.className='pk-xr';
+  var h=document.createElement('p');h.className='pk-xr-h';h.textContent=X.rm+' '+(i+2);d.appendChild(h);
+  var x=document.createElement('button');x.type='button';x.className='pk-xr-rm';x.textContent=X.rmv;x.setAttribute('aria-label',X.rmv+' '+X.rm+' '+(i+2));x.onclick=function(){S.xr.splice(i,1);renderXR();calc()};d.appendChild(x);
+  var a=document.createElement('div'),la=document.createElement('label'),sa=document.createElement('select');sa.id='xr-r'+i;la.htmlFor=sa.id;la.textContent=X.room;fillSelect(sa,[['est',t.est],['sup',t.sup]],q.room);sa.onchange=function(){q.room=this.value;calc()};a.appendChild(la);a.appendChild(sa);d.appendChild(a);
+  var b=document.createElement('div'),lb=document.createElement('label'),sb=document.createElement('select');sb.id='xr-p'+i;lb.htmlFor=sb.id;lb.textContent=X.pax;fillSelect(sb,[[1,'1 '+t.per1],[2,'2 '+t.perN],[3,'3 '+t.perN]],q.pax);sb.onchange=function(){q.pax=+this.value;calc()};b.appendChild(lb);b.appendChild(sb);d.appendChild(b);
+  box.appendChild(d)});
+ var ad=$('addpk');if(ad){ad.textContent=X.add;ad.hidden=S.xr.length>=7}
+ var kn=$('kidsnote');if(kn){kn.textContent=X.kids+' ';var ka=document.createElement('a');ka.target='_blank';ka.rel='noopener';ka.href='https://wa.me/'+WA+'?text='+encodeURIComponent(X.kidsM.replace('{pk}',t['nm_'+S.pk]));ka.textContent=X.kidsA;kn.appendChild(ka);kn.appendChild(document.createTextNode('.'))}
+}
 function today(){var t=new Date();return t.getFullYear()+'-'+String(t.getMonth()+1).padStart(2,'0')+'-'+String(t.getDate()).padStart(2,'0')}
 function usd(v){return new Intl.NumberFormat(L==='es'?'es-EC':'en-US',{style:'currency',currency:'USD',maximumFractionDigits:0}).format(v)}
 function fixT1(){if(S.tour1===S.tour)S.tour1=(S.tour==='tin'?'kay':'tin')}
@@ -1143,16 +1157,19 @@ function fillPacks(){var el=$('pksel'),t=T[L];el.textContent='';
 function calc(){
  var t=T[L],arr=$('pkarr').value;fixT1();
  var sd=packOff(S.room,S.pax,arr),r=packPP(S.pk,S.room,S.pax,S.xn,S.swap,arr),rg=packPP(S.pk,S.room,S.pax,S.xn,S.swap,arr,true);
- roll($('o_pp'),r.pp,usd);
- var tot=r.pp*S.pax;roll($('o_tot'),tot,usd);
+ var X=XT[L],RS=[{room:S.room,pax:S.pax}].concat(S.xr),multi=S.xr.length>0,ppl=0,est=0,sup=0,anySd=false,RR=RS.map(function(q){var rq=packPP(S.pk,q.room,q.pax,S.xn,S.swap,arr);ppl+=q.pax;if(q.room==='est')est++;else sup++;if(packOff(q.room,q.pax,arr))anySd=true;return rq});
+ var tot=multi?RR.reduce(function(a,rq,i){return a+rq.pp*RS[i].pax},0):r.pp*S.pax;
+ $('cfg').querySelector('[data-pk="c_pp"]').textContent=multi?X.ppl:t.c_pp;$('cfg').querySelector('[data-pk="c_brk"]').textContent=multi?X.brk:t.c_brk;
+ if(multi)roll($('o_pp'),ppl,function(v){return String(Math.round(v))});else roll($('o_pp'),r.pp,usd);
+ roll($('o_tot'),tot,usd);
  var lines=$('o_lines');lines.textContent='';
- [[t.l_hotel+' · '+r.nights+' '+(r.nights===1?t.night1:t.nightN),usd(sd?rg.hotel:r.hotel)],[t.l_tours,usd(r.tours)]].concat(sd&&rg.pp>r.pp?[[t.l_disc,'−'+usd(rg.pp-r.pp)]]:[]).forEach(function(x){var d=document.createElement('div');var a=document.createElement('span');a.textContent=x[0];var b=document.createElement('span');b.textContent=x[1];d.appendChild(a);d.appendChild(b);lines.appendChild(d)});
- $('o_note').textContent=sd?t.note_s:t.note_r;
+ (multi?RR.map(function(rq,i){var q=RS[i];return [X.rm+' '+(i+1)+' · '+(q.room==='est'?t.est:t.sup)+' · '+q.pax+' '+(q.pax===1?t.per1:t.perN)+' · '+usd(rq.pp)+' '+X.each,usd(rq.pp*q.pax)]}).concat([[t.l_tours+' ('+X.incl+')',usd(r.tours)+' '+X.each]]):[[t.l_hotel+' · '+r.nights+' '+(r.nights===1?t.night1:t.nightN),usd(sd?rg.hotel:r.hotel)],[t.l_tours,usd(r.tours)]].concat(sd&&rg.pp>r.pp?[[t.l_disc,'−'+usd(rg.pp-r.pp)]]:[])).forEach(function(x){var d=document.createElement('div');var a=document.createElement('span');a.textContent=x[0];var b=document.createElement('span');b.textContent=x[1];d.appendChild(a);d.appendChild(b);lines.appendChild(d)});
+ $('o_note').textContent=((multi?anySd:sd)?t.note_s:t.note_r)+((est>9||sup>3||ppl>23)?' '+X.cap:'');
  $('swapbox').hidden=!PACK[S.pk].swap;$('tourbox').hidden=!PACK[S.pk].pick;fixT1();$('t1box').hidden=S.ferry!=='am';
  fillSelect($('esct1'),['tin','kay'].filter(function(k){return k!==S.tour}).map(function(k){return [k,t['sn_'+k]+' · +'+usd(TP[k])]}),S.tour1);if($('pksel').value!==S.pk)$('pksel').value=S.pk;
  var arrTxt=arr?new Date(arr+'T12:00:00').toLocaleDateString(L==='es'?'es-EC':'en-US',{day:'numeric',month:'long',year:'numeric'}):t.nodate;
- var room=(S.room==='est'?t.est:t.sup)+' · '+S.pax+' '+(S.pax===1?t.per1:t.perN);
- var m=t.msg_pack.replace('{pk}',t['nm_'+S.pk]+' ('+dur(S.pk)+')').replace('{room}',room).replace('{arr}',arrTxt).replace('{n}',r.nights).replace('{swap}',(PACK[S.pk].swap&&S.swap?t.msg_swap:'')+(PACK[S.pk].pick?t.msg_ferry.replace('{f}',S.ferry==='am'?t.fy_am:t.fy_pm)+'\n'+(S.ferry==='am'?t.msg_t1.replace('{t}',t['tn_'+S.tour1])+'\n':'')+t.msg_tour.replace('{t}',t['tn_'+S.tour])+'\n':'')).replace('{pp}',usd(r.pp)).replace('{tot}',usd(tot)).replace('{nm}',$('nm').value.trim()||'-');
+ var room=RS.map(function(q){return (q.room==='est'?t.est:t.sup)+' · '+q.pax+' '+(q.pax===1?t.per1:t.perN)}).join(' + ');
+ var m=t.msg_pack.replace('{pk}',t['nm_'+S.pk]+' ('+dur(S.pk)+')').replace('{room}',room).replace('{arr}',arrTxt).replace('{n}',r.nights).replace('{swap}',(PACK[S.pk].swap&&S.swap?t.msg_swap:'')+(PACK[S.pk].pick?t.msg_ferry.replace('{f}',S.ferry==='am'?t.fy_am:t.fy_pm)+'\n'+(S.ferry==='am'?t.msg_t1.replace('{t}',t['tn_'+S.tour1])+'\n':'')+t.msg_tour.replace('{t}',t['tn_'+S.tour])+'\n':'')).replace('{pp}',multi?RR.map(function(rq,i){return (RS[i].room==='est'?t.est:t.sup)+' '+RS[i].pax+'p '+usd(rq.pp)}).join(' / '):usd(r.pp)).replace('{tot}',usd(tot)).replace('{nm}',$('nm').value.trim()||'-');
  $('wa_pack').href='https://wa.me/'+WA+'?text='+encodeURIComponent(m);
 }
 function renderCfg(){
@@ -1163,7 +1180,7 @@ function renderCfg(){
  fillSelect($('room'),[['est',t.est],['sup',t.sup]],S.room);
  fillSelect($('pax'),[[1,'1 '+t.per1],[2,'2 '+t.perN],[3,'3 '+t.perN]],S.pax);
  fillSelect($('xn'),[[0,t.xn0],[1,'+1 '+t.night1],[2,'+2 '+t.nightN],[3,'+3 '+t.nightN]],S.xn);
- calc();
+ renderXR();calc();
 }
 window.pkLang=function(l){
  L=l;
@@ -1174,6 +1191,8 @@ window.pkLang=function(l){
 $('pksel').onchange=function(){S.pk=this.value;calc()};$('esctour').onchange=function(){S.tour=this.value;calc()};$('escferry').onchange=function(){S.ferry=this.value;calc()};$('esct1').onchange=function(){S.tour1=this.value;calc()};
 $('room').onchange=function(){S.room=this.value;calc()};
 $('pax').onchange=function(){S.pax=+this.value;calc()};
+$('addpk').onclick=function(){if(S.xr.length<7){S.xr.push({room:'est',pax:2});renderXR();calc();var f=$('xr-r'+(S.xr.length-1));if(f)f.focus()}};
+$('pksel').addEventListener('change',renderXR);
 $('xn').onchange=function(){S.xn=+this.value;calc()};
 $('swap').onchange=function(){S.swap=this.checked;calc()};
 ['pkarr','nm'].forEach(function(i){$(i).addEventListener('input',calc)});$('pkarr').addEventListener('change',calc);
@@ -1930,5 +1949,16 @@ header#top{transition:transform 300ms cubic-bezier(.23,1,.32,1),box-shadow 300ms
 })();
 </script>
 <!-- /PESTAÑAS -->
+<style id="pk-multiroom">
+#xrooms{display:grid;gap:.6rem}#xrooms:empty{display:none}
+.pk-xr{display:grid;grid-template-columns:1fr 1fr;gap:.5rem;align-items:end;padding:.6rem .7rem .7rem;border:1px dashed var(--line);border-radius:12px}
+.pk-xr .pk-xr-h{grid-column:1;grid-row:1;align-self:center;font-weight:700;font-size:.92rem;margin:0}
+.pk-xr .pk-xr-rm{grid-column:2;grid-row:1;justify-self:end}
+.pk-xr select{width:100%}
+.pk-xr .pk-xr-rm{min-height:40px;min-width:44px;border:1px solid var(--line);border-radius:10px;background:transparent;color:var(--muted);font:inherit;font-size:.85rem;cursor:pointer;padding:0 .7rem}
+.pk-xr-actions .addbtn{width:100%;margin:0}
+.pk-xr-actions #kidsnote{margin:.45rem 0 0}
+.pk-xr-actions #kidsnote a{color:inherit;text-decoration:underline}
+</style>
 </body>
 </html>
