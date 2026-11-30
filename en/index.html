@@ -1623,6 +1623,9 @@ header#top{z-index:20}
 
 /* Portada en celular: foto cuadrada nítida arriba y texto debajo (2026-11-29) */
 @media (max-width:859px){#pk .pk-hero{display:block!important;min-height:0!important;background:#061E24;padding-top:88px}#pk .pk-hero img.pk-scene{position:relative!important;inset:auto!important;display:block;height:auto!important;aspect-ratio:1/1!important;object-position:50% 50%}#pk .pk-hero::after{background:none}#pk .pk-hero .pk-in{margin-top:-5rem;padding-top:4.2rem!important;background:linear-gradient(to bottom,rgba(6,30,36,0) 0,rgba(6,30,36,.88) 3.2rem,#061E24 5rem)!important}}
+
+/* Portada en computadora: sombra solo detrás del texto, a la izquierda, para dejar ver el mar (2026-11-30) */
+@media (min-width:860px){#pk .pk-hero::after{background:linear-gradient(to right,rgba(6,30,36,.82) 0%,rgba(6,30,36,.6) 32%,rgba(6,30,36,.15) 52%,rgba(6,30,36,0) 64%),linear-gradient(to bottom,rgba(6,30,36,.35) 0%,rgba(6,30,36,0) 14%)!important}#pk .pk-hero .pk-in h1{font-size:2.6rem!important}#pk .pk-hero .pk-in p{font-size:1rem!important;max-width:40ch!important}#pk .pk-hero .pk-in{padding-bottom:2.4rem!important}}
 </style>
 <script>
 /* v8b: en celular la barra fija se esconde mientras se ve el hero */
