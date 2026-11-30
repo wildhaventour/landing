@@ -740,6 +740,13 @@ html,body{overflow-x:clip}
   <li data-i="pol3">Datos personales: los datos de los viajeros y de facturación se piden por correo, nunca por chat, y se comparten con el hotel solo para gestionar tu reserva.</li>
  </ul>
 </div></details></section>
+<section id="cierre" class="wh-close" aria-labelledby="cierre-t">
+ <div class="wh-close-in">
+  <h2 id="cierre-t" data-cl="h">Tu escapada a Isla Isabela empieza con un mensaje</h2>
+  <p data-cl="p">Elige el pack que mejor va con tus días en Galápagos y revisa su guía de viaje. Luego escríbenos por WhatsApp: coordinamos contigo tu estadía en el hotel lodge, tu llegada a Puerto Villamil y tus tours guiados.</p>
+  <a class="pk-btn wh-close-btn" id="cierre-wa" href="https://wa.me/593995003954?text=Hola%2C%20quiero%20cotizar%20un%20pack%20en%20Isla%20Isabela.%0APack%20%28Express%2C%20Relax%20o%20Adventure%29%3A%0AN%C3%BAmero%20de%20personas%3A%0AFecha%20de%20llegada%3A" target="_blank" rel="noopener" data-cl="b">Cotizar mi pack por WhatsApp</a>
+ </div>
+</section>
 </main>
 <footer><p data-i="foot">Wild Haven Tour, agencia de viajes independiente. Alojamiento: The Wooden House Lodge, Puerto Villamil, Isla Isabela, Galápagos.</p><p class="pk-small" data-pk="cred">Fotos y videos: The Wooden House Lodge (@woodenhouse.ec), Alexander Schimmeck (Unsplash) y Lena Weitz (Wikimedia Commons, CC BY-SA 4.0).</p><p><a href="/legal.html#privacy" data-i="fpriv">Privacidad</a> · <a href="/legal.html#terms" data-i="fterms">Condiciones de reserva</a> · <a href="/legal.html#refunds" data-i="frefund">Reembolsos</a> · <a href="/legal.html#cookies" data-i="fcook">Cookies</a> · <a href="/legal.html#credits" data-i="fcred">Créditos de imágenes</a> · <a href="mailto:bookings@wildhaventour.com">bookings@wildhaventour.com</a></p></footer>
 </div>
@@ -2030,5 +2037,25 @@ header#top{transition:transform 300ms cubic-bezier(.23,1,.32,1),box-shadow 300ms
 })();
 </script>
 <!-- /GUÍAS POR PACK -->
+<!-- CIERRE DE PÁGINA (2026-11-30) -->
+<style>
+.wh-close{position:relative;margin:2.5rem calc(50% - 50vw) 0;width:100vw;padding:clamp(3rem,8vw,5.5rem) max(5vw,18px);color:#fff;background:#061E24 url(/media/isla/hero-atardecer-pc-1440.webp) center 60%/cover no-repeat;overflow:hidden}
+.wh-close::before{content:"";position:absolute;inset:0;background:linear-gradient(to bottom,rgba(6,30,36,.5),rgba(6,30,36,.82))}
+.wh-close-in{position:relative;max-width:640px;margin:0 auto;text-align:center}
+.wh-close h2{color:#fff;font-size:clamp(1.7rem,4.5vw,2.4rem);line-height:1.12;margin:0 0 .8rem;text-wrap:balance}
+.wh-close p{color:#E4F2EF;font-size:1.05rem;line-height:1.55;margin:0 auto 1.4rem;max-width:52ch}
+.wh-close .wh-close-btn{display:inline-flex;align-items:center;justify-content:center;min-height:52px;padding:.8rem 1.6rem}
+</style>
+<script>
+(function(){
+ var D={"es": {"h": "Tu escapada a Isla Isabela empieza con un mensaje", "p": "Elige el pack que mejor va con tus días en Galápagos y revisa su guía de viaje. Luego escríbenos por WhatsApp: coordinamos contigo tu estadía en el hotel lodge, tu llegada a Puerto Villamil y tus tours guiados.", "b": "Cotizar mi pack por WhatsApp", "m": "Hola, quiero cotizar un pack en Isla Isabela.\nPack (Express, Relax o Adventure):\nNúmero de personas:\nFecha de llegada:"}, "en": {"h": "Your Isabela Island escape starts with a message", "p": "Pick the pack that fits your days in the Galápagos and check its travel guide. Then message us on WhatsApp: we’ll arrange your lodge stay, your arrival in Puerto Villamil and your guided tours with you.", "b": "Quote my pack on WhatsApp", "m": "Hi, I’d like a quote for a pack on Isabela Island.\nPack (Express, Relax or Adventure):\nNumber of guests:\nArrival date:"}};
+ function lang(){return (document.documentElement.lang||'es').slice(0,2)==='en'?'en':'es'}
+ function set(){var d=D[lang()],s=document.getElementById('cierre');if(!s)return;
+  s.querySelectorAll('[data-cl]').forEach(function(e){e.textContent=d[e.dataset.cl]});
+  var a=document.getElementById('cierre-wa');if(a)a.href='https://wa.me/593995003954?text='+encodeURIComponent(d.m)}
+ new MutationObserver(set).observe(document.documentElement,{attributes:true,attributeFilter:['lang']});set();
+})();
+</script>
+<!-- /CIERRE -->
 </body>
 </html>
