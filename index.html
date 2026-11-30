@@ -390,7 +390,7 @@ html,body{overflow-x:clip}
 <main>
 <div id="pk" data-v4c>
 <div class="pk-hero">
- <picture><source media="(min-width:860px)" srcset="/media/isla/hero-atardecer-pc-1440.webp 1440w" sizes="100vw"><img class="pk-scene" src="/media/isla/hero-atardecer-movil-828.webp" sizes="100vw" data-pka="a_tunh" alt="Atardecer sobre la playa de Puerto Villamil, Isla Isabela" width="828" height="1484" fetchpriority="high"></picture>
+ <picture><source media="(min-width:860px)" srcset="/media/isla/hero-atardecer-pc-1440.webp 1440w" sizes="100vw"><img class="pk-scene" src="/media/isla/hero-atardecer-movil-810.webp" sizes="100vw" data-pka="a_tunh" alt="Atardecer sobre la playa de Puerto Villamil, Isla Isabela" width="810" height="810" fetchpriority="high"></picture>
  <div class="pk-in">
   <div class="pk-eyebrow" data-pk="h_eye">Isla Isabela · Galápagos</div>
   <h1 data-pk="h1">Llegas a Isabela. Del resto nos encargamos.</h1>
@@ -1609,6 +1609,9 @@ header#top{z-index:20}
 #mbar{transition:opacity 220ms cubic-bezier(.23,1,.32,1),transform 220ms cubic-bezier(.23,1,.32,1)}
 #mbar.mbar-hero{opacity:0;transform:translateY(12px);pointer-events:none}
 @media (max-width:859px){#pk .pk-hero .pk-in{padding-bottom:calc(36px + env(safe-area-inset-bottom,0px))!important}}
+
+/* Portada en celular: foto cuadrada nítida arriba y texto debajo (2026-11-29) */
+@media (max-width:859px){#pk .pk-hero{display:block!important;min-height:0!important;background:#061E24;padding-top:88px}#pk .pk-hero img.pk-scene{position:relative!important;inset:auto!important;display:block;height:auto!important;aspect-ratio:1/1!important;object-position:50% 50%}#pk .pk-hero::after{background:none}#pk .pk-hero .pk-in{margin-top:-5rem;padding-top:4.2rem!important;background:linear-gradient(to bottom,rgba(6,30,36,0) 0,rgba(6,30,36,.88) 3.2rem,#061E24 5rem)!important}}
 </style>
 <script>
 /* v8b: en celular la barra fija se esconde mientras se ve el hero */
