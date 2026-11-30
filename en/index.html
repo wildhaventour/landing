@@ -477,7 +477,11 @@ html,body{overflow-x:clip}
  </div>
 
  <!-- CONFIGURATOR -->
- <div class="pk-cfg" id="cfg">
+ <div class="bk-tabs" role="tablist" aria-label="Tipo de reserva">
+ <button type="button" role="tab" id="tab-pack" aria-controls="cfg" aria-selected="true"><span class="bk-t1"></span><span class="bk-t2"></span></button>
+ <button type="button" role="tab" id="tab-room" aria-controls="presupuesto" aria-selected="false"><span class="bk-t1"></span><span class="bk-t2"></span></button>
+</div>
+<div class="pk-cfg" id="cfg">
   <h3 data-pk="c_t">Plan your trip</h3>
   <p class="pk-small" data-pk="c_p">Change the room, guests or date and the price updates on its own.</p>
   <div class="pk-fields">
@@ -499,6 +503,53 @@ html,body{overflow-x:clip}
    <p class="trust"><svg viewBox="0 0 24 24" aria-hidden="true" focusable="false"><rect x="5" y="11" width="14" height="9" rx="2"/><path d="M8 11V8a4 4 0 0 1 8 0v3"/></svg><span data-i="trust">Secure connection · Your details are protected</span></p>
   <p class="pk-note" data-pk="c_after">We confirm availability with the lodge over WhatsApp. A 20% deposit (50% for stays between December 20 and January 10), paid to the lodge’s account, holds your booking. The lodge issues your invoice.</p>
  </div>
+<section id="presupuesto">
+ <div class="calc" id="calc">
+  <div class="hq">
+   <figure class="hq-img"><img decoding="async" loading="lazy" src="/media/hotel/hab6-1.webp" data-a="a_hosp" alt="A room at The Wooden House Lodge with wooden walls, a double bed and windows onto the garden" width="720" height="960"></figure>
+   <div class="hq-tx">
+    <div class="hq-eye" data-i="ce_eye">Lodging only · no tours</div>
+    <h2 data-i="ct">Quote your stay only</h2>
+    <p data-i="cintro">Choose your rooms and dates and see the price of your stay.</p>
+    <ul class="hq-chips"><li data-i="cb1">Breakfast included</li><li data-i="cb2">Standard or Superior</li><li data-i="cb3">Instant price</li></ul>
+    <button type="button" id="open-calc" class="cta" data-i="copen">See your quote</button>
+   </div>
+  </div>
+  <div id="calcbody" hidden>
+  <div id="rooms"></div>
+  <button type="button" id="addroom" class="addbtn" data-i="addroom">+ Add another room</button>
+  <div class="row">
+   <div><label for="nts" data-i="lnts">Nights</label><input id="nts" type="number" autocomplete="off" min="1" max="30" value="3" inputmode="numeric"></div>
+   <div><label for="res" data-i="lres">You are</label><select id="res" autocomplete="off"><option value="f" data-i="foreign">Foreign tourist</option><option value="r" data-i="resid">Resident of Ecuador</option></select></div>
+  </div>
+  <div class="row">
+   <div><label for="arr" data-i="ldate">Arrival date</label><input id="arr" type="date" autocomplete="off"></div>
+  </div>
+  <div class="out" aria-live="polite">
+   <div id="brkwrap" hidden><div class="small" data-i="brkh">Your quote breakdown</div><div class="lines" id="o-brk" style="margin-bottom:.9rem"></div></div>
+   <div class="small" data-i="pp">Total per night: the rooms you chose, added up</div><div class="big" id="o-pp"></div>
+   <div class="small" style="margin-top:.7rem" data-i="tot">Estimated total</div><div class="big" id="o-tot"></div>
+   <div class="small" id="o-warn" style="margin-top:.5rem;color:#B3261E;font-weight:700"></div>
+   <div class="small" id="o-note" style="margin-top:.5rem"></div>
+   <div class="small" data-i="qnote" style="margin-top:.5rem">Estimated quote, subject to availability at the lodge. The lodge will send the official invoice once your deposit has been verified.</div>
+   <div class="small" id="o-gate" data-i="gate" style="margin-top:.5rem;font-weight:700">Enter your name and email to see your full quote breakdown.</div>
+  </div>
+  <div class="row">
+   <div><label for="fn" data-i="lname">Your name</label><input id="fn" autocomplete="name"></div>
+   <div><label for="fc" data-i="lcountry">Country (optional)</label><input id="fc" autocomplete="country-name"></div>
+  </div>
+  <div class="row" style="grid-template-columns:1fr">
+   <div><label for="fe" data-i="lemail">Email</label><input id="fe" type="email" autocomplete="email" inputmode="email"></div>
+  </div>
+  <div class="small" data-i="lcons" style="margin-bottom:.8rem">We use these details only to handle your request (see Privacy at the bottom of the page). Please don’t send passport, card or payment details here: we’ll ask for them securely by email.</div>
+  <div class="small" id="o-req" role="alert" style="color:#B3261E;font-weight:700;margin-bottom:.6rem" hidden></div>
+  <a class="cta" id="wa" href="#" target="_blank" rel="noopener" data-i="wa">Request this booking on WhatsApp</a>
+  <a class="cta" id="em" href="#" data-i="em" style="margin-top:.6rem;background:none;color:var(--ink);border:2px solid var(--teal)">Request by email</a>
+   <p class="trust"><svg viewBox="0 0 24 24" aria-hidden="true" focusable="false"><rect x="5" y="11" width="14" height="9" rx="2"/><path d="M8 11V8a4 4 0 0 1 8 0v3"/></svg><span data-i="trust">Secure connection · Your details are protected</span></p>
+  </div>
+ </div>
+ <a class="cta discover" href="#habitaciones" data-i="disc" style="margin:1.6rem auto 0">Discover the lodge</a>
+</section>
 </section>
 
 <section id="viaja">
@@ -672,53 +723,7 @@ html,body{overflow-x:clip}
  <p class="small" data-i="svnote">We confirm which other services are included in the rate, and the cost of any other extras, when we send your quote.</p>
  <p class="small" data-i="gcred">Photos: The Wooden House Lodge.</p>
 </div></details></section>
-<section id="presupuesto">
- <div class="calc" id="calc">
-  <div class="hq">
-   <figure class="hq-img"><img decoding="async" loading="lazy" src="/media/hotel/hab6-1.webp" data-a="a_hosp" alt="A room at The Wooden House Lodge with wooden walls, a double bed and windows onto the garden" width="720" height="960"></figure>
-   <div class="hq-tx">
-    <div class="hq-eye" data-i="ce_eye">Lodging only · no tours</div>
-    <h2 data-i="ct">Quote your stay only</h2>
-    <p data-i="cintro">Choose your rooms and dates and see the price of your stay.</p>
-    <ul class="hq-chips"><li data-i="cb1">Breakfast included</li><li data-i="cb2">Standard or Superior</li><li data-i="cb3">Instant price</li></ul>
-    <button type="button" id="open-calc" class="cta" data-i="copen">See your quote</button>
-   </div>
-  </div>
-  <div id="calcbody" hidden>
-  <div id="rooms"></div>
-  <button type="button" id="addroom" class="addbtn" data-i="addroom">+ Add another room</button>
-  <div class="row">
-   <div><label for="nts" data-i="lnts">Nights</label><input id="nts" type="number" autocomplete="off" min="1" max="30" value="3" inputmode="numeric"></div>
-   <div><label for="res" data-i="lres">You are</label><select id="res" autocomplete="off"><option value="f" data-i="foreign">Foreign tourist</option><option value="r" data-i="resid">Resident of Ecuador</option></select></div>
-  </div>
-  <div class="row">
-   <div><label for="arr" data-i="ldate">Arrival date</label><input id="arr" type="date" autocomplete="off"></div>
-  </div>
-  <div class="out" aria-live="polite">
-   <div id="brkwrap" hidden><div class="small" data-i="brkh">Your quote breakdown</div><div class="lines" id="o-brk" style="margin-bottom:.9rem"></div></div>
-   <div class="small" data-i="pp">Total per night: the rooms you chose, added up</div><div class="big" id="o-pp"></div>
-   <div class="small" style="margin-top:.7rem" data-i="tot">Estimated total</div><div class="big" id="o-tot"></div>
-   <div class="small" id="o-warn" style="margin-top:.5rem;color:#B3261E;font-weight:700"></div>
-   <div class="small" id="o-note" style="margin-top:.5rem"></div>
-   <div class="small" data-i="qnote" style="margin-top:.5rem">Estimated quote, subject to availability at the lodge. The lodge will send the official invoice once your deposit has been verified.</div>
-   <div class="small" id="o-gate" data-i="gate" style="margin-top:.5rem;font-weight:700">Enter your name and email to see your full quote breakdown.</div>
-  </div>
-  <div class="row">
-   <div><label for="fn" data-i="lname">Your name</label><input id="fn" autocomplete="name"></div>
-   <div><label for="fc" data-i="lcountry">Country (optional)</label><input id="fc" autocomplete="country-name"></div>
-  </div>
-  <div class="row" style="grid-template-columns:1fr">
-   <div><label for="fe" data-i="lemail">Email</label><input id="fe" type="email" autocomplete="email" inputmode="email"></div>
-  </div>
-  <div class="small" data-i="lcons" style="margin-bottom:.8rem">We use these details only to handle your request (see Privacy at the bottom of the page). Please don’t send passport, card or payment details here: we’ll ask for them securely by email.</div>
-  <div class="small" id="o-req" role="alert" style="color:#B3261E;font-weight:700;margin-bottom:.6rem" hidden></div>
-  <a class="cta" id="wa" href="#" target="_blank" rel="noopener" data-i="wa">Request this booking on WhatsApp</a>
-  <a class="cta" id="em" href="#" data-i="em" style="margin-top:.6rem;background:none;color:var(--ink);border:2px solid var(--teal)">Request by email</a>
-   <p class="trust"><svg viewBox="0 0 24 24" aria-hidden="true" focusable="false"><rect x="5" y="11" width="14" height="9" rx="2"/><path d="M8 11V8a4 4 0 0 1 8 0v3"/></svg><span data-i="trust">Secure connection · Your details are protected</span></p>
-  </div>
- </div>
- <a class="cta discover" href="#habitaciones" data-i="disc" style="margin:1.6rem auto 0">Discover the lodge</a>
-</section>
+
 
 <section class="foldsec" id="politicas"><details class="fold"><summary class="fold-sum"><h2 data-i="pt">Lodge policies</h2><span class="fold-btn" aria-hidden="true"><span class="fo" data-i="fold_open">Show</span><span class="fc" data-i="fold_close">Hide</span></span></summary><div class="fold-body">
  <p data-i="pi">General information to help everyone enjoy their stay. We may add more over time.</p>
@@ -812,7 +817,7 @@ var WHO={pareja:['sup|2'],familia:['sup|3'],amigos:['sup|2','est|2'],solo:['sup|
 document.querySelectorAll('.wcard').forEach(function(b){b.addEventListener('click',function(){var w=b.dataset.w;
  if(w==='grupo'){$('gq').scrollIntoView({behavior:'smooth',block:'start'});return}
  if(w==='celebra'){$('celebra').scrollIntoView({behavior:'smooth',block:'start'});return}
- RM=WHO[w].slice();$('calcbody').hidden=false;$('open-calc').hidden=true;renderRooms();calc();$('calc').scrollIntoView({behavior:'smooth',block:'start'})})});
+ if(window.whTab)whTab('room');RM=WHO[w].slice();$('calcbody').hidden=false;$('open-calc').hidden=true;renderRooms();calc();$('calc').scrollIntoView({behavior:'smooth',block:'start'})})});
 $('open-calc').addEventListener('click',function(){$('calcbody').hidden=false;$('open-calc').hidden=true;var r=$('rs0');if(r)r.focus()});
 $('addroom').addEventListener('click',function(){if(RM.length<12){RM.push('est|2');renderRooms();calc()}});
 function setLang(l){
@@ -1889,5 +1894,41 @@ header#top{transition:transform 300ms cubic-bezier(.23,1,.32,1),box-shadow 300ms
 })();
 </script>
 <!-- /CALENDARIO VISIBLE -->
+<!-- PESTAÑAS PACK / SOLO HOSPEDAJE (2026-11-29) -->
+<style>
+.bk-tabs{display:grid;grid-template-columns:1fr 1fr;gap:6px;padding:6px;margin:0 auto .9rem;max-width:880px;background:var(--surface);border:1px solid var(--line);border-radius:16px}
+.bk-tabs button{min-height:56px;border:0;border-radius:11px;background:transparent;color:var(--ink);font:inherit;cursor:pointer;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:1px;padding:.45rem .5rem;transition:background-color .2s ease,color .2s ease}
+.bk-tabs .bk-t1{font-weight:700;font-size:1rem;line-height:1.2}
+.bk-tabs .bk-t2{font-size:.78rem;color:var(--muted);line-height:1.2}
+.bk-tabs button[aria-selected="true"]{background:var(--teal);color:var(--teal-ink)}
+.bk-tabs button[aria-selected="true"] .bk-t2{color:inherit;opacity:.85}
+.bk-tabs button:focus-visible{outline:3px solid var(--sun);outline-offset:2px}
+#presupuesto.bk-in{margin-top:0;padding-top:0}
+#presupuesto.bk-in #open-calc{display:none}
+#presupuesto.bk-in .hq-img{display:none}
+#presupuesto.bk-in .calc{border-radius:18px}
+@media (prefers-reduced-motion:reduce){.bk-tabs button{transition:none}}
+</style>
+<script>
+(function(){
+ var TX={es:{p1:'Pack con tours',p2:'Hospedaje + tours, precio por persona',r1:'Solo hospedaje',r2:'Sin tours, precio por habitación',al:'Tipo de reserva'},en:{p1:'Pack with tours',p2:'Lodging + tours, price per person',r1:'Lodging only',r2:'No tours, price per room',al:'Booking type'}};
+ var tp=document.getElementById('tab-pack'),tr=document.getElementById('tab-room'),cfg=document.getElementById('cfg'),pr=document.getElementById('presupuesto'),cb=document.getElementById('calcbody');
+ if(!tp||!tr||!cfg||!pr)return;
+ pr.classList.add('bk-in');
+ function lang(){return (document.documentElement.lang||'es').slice(0,2)==='en'?'en':'es'}
+ function txt(){var L=TX[lang()];tp.querySelector('.bk-t1').textContent=L.p1;tp.querySelector('.bk-t2').textContent=L.p2;tr.querySelector('.bk-t1').textContent=L.r1;tr.querySelector('.bk-t2').textContent=L.r2;tp.parentNode.setAttribute('aria-label',L.al)}
+ function show(w,scroll){var room=w==='room';cfg.hidden=room;pr.hidden=!room;tp.setAttribute('aria-selected',!room);tr.setAttribute('aria-selected',room);
+  if(room&&cb&&cb.hidden){cb.hidden=false;var b=document.getElementById('open-calc');if(b)b.hidden=true}
+  if(scroll)tp.parentNode.scrollIntoView({behavior:'smooth',block:'start'})}
+ window.whTab=show;
+ tp.addEventListener('click',function(){show('pack')});tr.addEventListener('click',function(){show('room')});
+ tp.parentNode.addEventListener('keydown',function(e){if(e.key==='ArrowRight'||e.key==='ArrowLeft'){e.preventDefault();var to=document.activeElement===tp?tr:tp;to.focus();to.click()}});
+ document.addEventListener('click',function(e){var a=e.target.closest('a[href="#presupuesto"]');if(a){e.preventDefault();show('room',true);try{history.replaceState(null,'','#presupuesto')}catch(_){}}
+  var p=e.target.closest('[data-pick],a[href="#cfg"]');if(p&&!cfg.contains(p))show('pack')},true);
+ new MutationObserver(txt).observe(document.documentElement,{attributes:true,attributeFilter:['lang']});
+ txt();show(location.hash==='#presupuesto'?'room':'pack',location.hash==='#presupuesto');
+})();
+</script>
+<!-- /PESTAÑAS -->
 </body>
 </html>
